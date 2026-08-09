@@ -1,7 +1,6 @@
 # Mini ERP + CRM Operations Portal
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20App-brightgreen?style=for-the-badge&logo=vercel)](https://erp-crm-portal-nilesh3.vercel.app)
-[![Backend API](https://img.shields.io/badge/Backend%20API-Render-blue?style=for-the-badge&logo=render)](https://erp-crm-backend-zcfg.onrender.com)
 [![GitHub](https://img.shields.io/badge/Source%20Code-GitHub-black?style=for-the-badge&logo=github)](https://github.com/nileshkumaryadav22/ERP-CRM-Portal)
 
 An enterprise-grade, high-fidelity operations portal designed to streamline **Customer Relationship Management (CRM)** follow-up timelines and **Enterprise Resource Planning (ERP)** multi-warehouse inventory/delivery workflows.
@@ -15,7 +14,6 @@ Built as a full-stack monorepo featuring a decoupled Node.js/Express API backend
 | Service | URL |
 |---|---|
 | 🖥️ **Frontend (React App)** | [https://erp-crm-portal-nilesh3.vercel.app](https://erp-crm-portal-nilesh3.vercel.app) |
-| ⚙️ **Backend API (Express)** | [https://erp-crm-backend-zcfg.onrender.com](https://erp-crm-backend-zcfg.onrender.com) |
 | 🗄️ **Database** | PostgreSQL on Supabase (ap-south-1 Mumbai) |
 
 ### Demo Login Credentials
