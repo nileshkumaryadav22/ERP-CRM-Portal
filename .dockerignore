@@ -1,0 +1,11 @@
+# Ignore node_modules
+**/node_modules
+**/dist
+**/build
+**/.git
+**/.env
+**/.db
+**/*.db
+**/*.temp
+**/prisma/dev.db
+**/prisma/dev.db-journal

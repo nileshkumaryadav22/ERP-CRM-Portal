@@ -1,0 +1,159 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique
+  description String?
+  users       User[]
+
+  @@map("roles")
+}
+
+model User {
+  id                 String             @id @default(uuid()) @db.Uuid
+  roleId             String             @map("role_id") @db.Uuid
+  email              String             @unique
+  passwordHash       String             @map("password_hash")
+  name               String
+  isActive           Boolean            @default(true) @map("is_active")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  role               Role               @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  followUpsCreated   CustomerFollowUp[] @relation("UserFollowUps")
+  challansCreated    SalesChallan[]     @relation("ChallanCreator")
+  challansConfirmed  SalesChallan[]     @relation("ChallanConfirmer")
+
+  @@map("users")
+}
+
+model Customer {
+  id        String             @id @default(uuid()) @db.Uuid
+  code      String             @unique
+  name      String
+  email     String
+  phone     String
+  address   String
+  createdAt DateTime           @default(now()) @map("created_at")
+  followUps CustomerFollowUp[]
+  challans  SalesChallan[]
+
+  @@map("customers")
+}
+
+model CustomerFollowUp {
+  id                String   @id @default(uuid()) @db.Uuid
+  customerId        String   @map("customer_id") @db.Uuid
+  createdByUserId   String   @map("created_by_user_id") @db.Uuid
+  contactType       String   @map("contact_type") // 'CALL' | 'EMAIL' | 'MEETING'
+  details           String
+  scheduledAt       DateTime @map("scheduled_at")
+  createdAt         DateTime @default(now()) @map("created_at")
+  customer          Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  createdByUser     User     @relation("UserFollowUps", fields: [createdByUserId], references: [id], onDelete: Restrict)
+
+  @@map("customer_followups")
+}
+
+model Category {
+  id          String    @id @default(uuid()) @db.Uuid
+  name        String    @unique
+  description String?
+  products    Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id                  String             @id @default(uuid()) @db.Uuid
+  categoryId          String             @map("category_id") @db.Uuid
+  sku                 String             @unique
+  name                String
+  description         String?
+  unitPrice           Decimal            @map("unit_price") @db.Decimal(12, 2)
+  minStockThreshold   Int                @default(5) @map("min_stock_threshold")
+  createdAt           DateTime           @default(now()) @map("created_at")
+  category            Category           @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  stocks              Stock[]
+  stockMovements      StockMovement[]
+  challanItems        SalesChallanItem[]
+
+  @@map("products")
+}
+
+model Warehouse {
+  id             String          @id @default(uuid()) @db.Uuid
+  name           String          @unique
+  location       String
+  createdAt      DateTime        @default(now()) @map("created_at")
+  stocks         Stock[]
+  stockMovements StockMovement[]
+  challans       SalesChallan[]
+
+  @@map("warehouses")
+}
+
+model Stock {
+  id          String    @id @default(uuid()) @db.Uuid
+  productId   String    @map("product_id") @db.Uuid
+  warehouseId String    @map("warehouse_id") @db.Uuid
+  quantity    Int       @default(0)
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at")
+  product     Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  warehouse   Warehouse @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, warehouseId], name: "product_warehouse")
+  @@map("stock")
+}
+
+model StockMovement {
+  id            String    @id @default(uuid()) @db.Uuid
+  productId     String    @map("product_id") @db.Uuid
+  warehouseId   String    @map("warehouse_id") @db.Uuid
+  quantityDelta Int       @map("quantity_delta")
+  movementType  String    @map("movement_type") // 'PURCHASE' | 'CHALLAN_DISPATCH' | 'TRANSFER' | 'ADJUSTMENT'
+  referenceId   String?   @map("reference_id") @db.Uuid // Links to challan item id or movement reference
+  createdAt     DateTime  @default(now()) @map("created_at")
+  product       Product   @relation(fields: [productId], references: [id], onDelete: Restrict)
+  warehouse     Warehouse @relation(fields: [warehouseId], references: [id], onDelete: Restrict)
+
+  @@map("stock_movements")
+}
+
+model SalesChallan {
+  id                String             @id @default(uuid()) @db.Uuid
+  challanNumber     String             @unique @map("challan_number")
+  customerId        String             @map("customer_id") @db.Uuid
+  warehouseId       String             @map("warehouse_id") @db.Uuid
+  createdByUserId   String             @map("created_by_user_id") @db.Uuid
+  confirmedByUserId String?            @map("confirmed_by_user_id") @db.Uuid
+  status            String             @default("DRAFT") @map("status") // 'DRAFT' | 'CONFIRMED' | 'CANCELLED'
+  confirmedAt       DateTime?          @map("confirmed_at")
+  createdAt         DateTime           @default(now()) @map("created_at")
+  customer          Customer           @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  warehouse         Warehouse          @relation(fields: [warehouseId], references: [id], onDelete: Restrict)
+  createdByUser     User               @relation("ChallanCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  confirmedByUser   User?              @relation("ChallanConfirmer", fields: [confirmedByUserId], references: [id], onDelete: Restrict)
+  items             SalesChallanItem[]
+
+  @@map("sales_challans")
+}
+
+model SalesChallanItem {
+  id                  String       @id @default(uuid()) @db.Uuid
+  salesChallanId      String       @map("sales_challan_id") @db.Uuid
+  productId           String       @map("product_id") @db.Uuid
+  quantity            Int
+  unitPriceSnapshot   Decimal      @map("unit_price_snapshot") @db.Decimal(12, 2)
+  productNameSnapshot String       @map("product_name_snapshot")
+  productSkuSnapshot  String       @map("product_sku_snapshot")
+  salesChallan        SalesChallan @relation(fields: [salesChallanId], references: [id], onDelete: Cascade)
+  product             Product      @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@map("sales_challan_items")
+}
