@@ -26,5 +26,5 @@ COPY --from=builder /usr/src/app/node_modules/@prisma/client ./node_modules/@pri
 
 EXPOSE 5000
 
-# Start script that push db, seed it, then start the server
-CMD ["sh", "-c", "npx prisma db push && node dist/seed.js && node dist/index.js"]
+# Start: run migrations, seed db, then start server
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/seed.js && node dist/index.js"]
