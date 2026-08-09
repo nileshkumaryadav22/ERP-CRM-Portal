@@ -36,7 +36,7 @@ Configure these variables inside a production `.env` file:
 
 ### Backend
 *   `PORT`: Port for the API server (default `5000`).
-*   `DATABASE_URL`: Connection string (`postgresql://postgres:password123@db:5432/erp_crm?schema=public`).
+*   `DATABASE_URL`: PostgreSQL connection string (format: `postgresql://user:password@host:5432/dbname`).
 *   `JWT_SECRET`: Random key used to sign Access/Refresh tokens.
 *   `NODE_ENV`: Set to `production` to hide server stack traces.
 *   `FRONTEND_URL`: URL of the frontend client to configure CORS.

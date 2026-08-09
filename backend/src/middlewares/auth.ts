@@ -29,7 +29,7 @@ export const authenticateJWT = async (
     if (!token) {
       throw new AppError(401, 'UNAUTHORIZED', 'Access token is missing or invalid');
     }
-    const jwtSecret = process.env.JWT_SECRET || 'supersecretkeyerp';
+    const jwtSecret = process.env.JWT_SECRET;
 
     let decoded: any;
     try {
