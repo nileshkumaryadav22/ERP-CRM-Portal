@@ -1,10 +1,34 @@
 # Mini ERP + CRM Operations Portal
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20App-brightgreen?style=for-the-badge&logo=vercel)](https://erp-crm-portal-nilesh3.vercel.app)
+[![Backend API](https://img.shields.io/badge/Backend%20API-Render-blue?style=for-the-badge&logo=render)](https://erp-crm-backend-zcfg.onrender.com)
+[![GitHub](https://img.shields.io/badge/Source%20Code-GitHub-black?style=for-the-badge&logo=github)](https://github.com/nileshkumaryadav22/ERP-CRM-Portal)
+
 An enterprise-grade, high-fidelity operations portal designed to streamline **Customer Relationship Management (CRM)** follow-up timelines and **Enterprise Resource Planning (ERP)** multi-warehouse inventory/delivery workflows.
 
 Built as a full-stack monorepo featuring a decoupled Node.js/Express API backend, a React/Vite web application frontend, and a multi-container Docker configuration.
 
 ---
+
+## 🌐 Live Deployment
+
+| Service | URL |
+|---|---|
+| 🖥️ **Frontend (React App)** | [https://erp-crm-portal-nilesh3.vercel.app](https://erp-crm-portal-nilesh3.vercel.app) |
+| ⚙️ **Backend API (Express)** | [https://erp-crm-backend-zcfg.onrender.com](https://erp-crm-backend-zcfg.onrender.com) |
+| 🗄️ **Database** | PostgreSQL on Supabase (ap-south-1 Mumbai) |
+
+### Demo Login Credentials
+| Role | Email | Password |
+|---|---|---|
+| 🔑 System Admin | `admin@erp.com` | `password123` |
+| 📦 Warehouse Manager | `warehouse@erp.com` | `password123` |
+| 💼 Sales Representative | `sales@erp.com` | `password123` |
+
+> ⚠️ **Note**: The backend runs on Render's free tier and may take **30–50 seconds** to wake up on first request after inactivity.
+
+---
+
 
 ## Technical Stack & Infrastructure
 *   **Backend Server**: Node.js, Express, TypeScript, Prisma ORM, Zod, and JWT.
