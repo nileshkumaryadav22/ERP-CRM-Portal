@@ -29,7 +29,10 @@ export const authenticateJWT = async (
     if (!token) {
       throw new AppError(401, 'UNAUTHORIZED', 'Access token is missing or invalid');
     }
-    const jwtSecret = process.env.JWT_SECRET;
+    const jwtSecret = process.env.JWT_SECRET as string;
+    if (!jwtSecret) {
+      throw new Error('JWT_SECRET environment variable is not set');
+    }
 
     let decoded: any;
     try {
